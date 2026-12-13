@@ -1,0 +1,29 @@
+{
+  "experiment_family": "Multi-View Attention ConsensusAlign",
+  "experiments": ["e2_c2", "e2_c3", "e2_c5"],
+  "vision_encoder": "dinov2_vitb14_reg",
+  "vision_resolution": 448,
+  "vision_views": 12,
+  "text_encoder": "sentence-transformers/all-mpnet-base-v2",
+  "text_views": [2, 3, 5],
+  "caption_order_seed": 20261211,
+  "latent_dim": 768,
+  "weighting": "uniform",
+  "strict_unpaired": true,
+  "num_pairs": 0,
+  "anchors": null,
+  "wp": {
+    "num_clusters": 30,
+    "num_restarts": 30,
+    "batch_size": 10000,
+    "num_iterations": 100,
+    "num_workers": 4,
+    "num_threads": 4
+  },
+  "ovss": {
+    "fusion": "uniform_score_mean",
+    "readout": "raw_patch_transfer",
+    "attention_localization": false,
+    "pamr": false
+  }
+}
