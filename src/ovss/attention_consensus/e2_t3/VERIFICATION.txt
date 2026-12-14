@@ -1,0 +1,6 @@
+Repository inspected via GitHub connector: Ocean-kang/ConsensusAlign, main tree 68f23767f6df94af09b74d5ef7bc7905a9f19ba9.
+PASS: Python compileall (all add-on files).
+PASS: Bash syntax (run.sh).
+PASS: CPU synthetic 768-D 12 x 3 mapping fusion test (1 test; explicit mean vs streamed mean, and mismatched encoder rejection). The exact center_and_normalize function from the inspected repo was copied to an isolated test fixture; fake native mapping checkpoint. This is not a full repository integration test.
+NOT RUN: loading pretrained Hugging Face models; real COCO train/val feature extraction; actual ConsensusAlign fit; retrieval/segmentation on real datasets; CUDA. The packaging container has no repository network access or GPU.
+No changes written to the GitHub repository. ZIP contains only a new add-on directory.
