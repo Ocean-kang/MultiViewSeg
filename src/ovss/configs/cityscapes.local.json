@@ -1,0 +1,32 @@
+{
+  "name": "cityscapes",
+  "image_dir": "cityscapes/leftImg8bit/val",
+  "mask_dir": "cityscapes/gtFine/val",
+  "split_file": null,
+  "image_ext": "_leftImg8bit.png",
+  "mask_ext": "_gtFine_labelTrainIds.png",
+  "recursive": true,
+  "ignore_index": 255,
+  "mask_label_offset": 0,
+  "classes": [
+    "road",
+    "sidewalk",
+    "building",
+    "wall",
+    "fence",
+    "pole",
+    "traffic light",
+    "traffic sign",
+    "vegetation",
+    "terrain",
+    "sky",
+    "person",
+    "rider",
+    "car",
+    "truck",
+    "bus",
+    "train",
+    "motorcycle",
+    "bicycle"
+  ]
+}

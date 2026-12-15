@@ -34,7 +34,7 @@ class DenseScorer:
         return (total/len(self.maps)).reshape(b,p,-1)
 
 
-def make_predictor(checkpoint, prototypes, device):
+def make_predictor(checkpoint, prototypes, device, pamr=False):
     from consensusalign.core import ConsensusAlign
     from ovss.inference import OVSSPredictor
     from ovss.dino_backend import DINOv2Reg
@@ -45,6 +45,10 @@ def make_predictor(checkpoint, prototypes, device):
             self.scorer=DenseScorer(self.consensus,prototypes,self.device)
             self.num_classes=next(iter(prototypes.values())).shape[0]
             self.encoder=DINOv2Reg(self.device,model_name='dinov2_vitb14_reg')
+            self.refiner = None
+            if pamr:
+                from .refine import CropPAMR
+                self.refiner = CropPAMR(self.device)
 
         @torch.inference_mode()
         def score_crops(self,crop_batch,attention_weight):
@@ -56,5 +60,8 @@ def make_predictor(checkpoint, prototypes, device):
             if grid*grid!=s.shape[1]:
                 raise ValueError('Non-square patch grid')
             s=s.transpose(1,2).reshape(-1,self.num_classes,grid,grid)
-            return F.interpolate(s,size=(448,448),mode='bilinear',align_corners=False).float()
+            s = F.interpolate(s,size=(448,448),mode='bilinear',align_corners=False).float()
+            if self.refiner is not None:
+                s = self.refiner(crop_batch, s)
+            return s
     return Predictor()
