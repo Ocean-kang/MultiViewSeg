@@ -4,7 +4,7 @@
   "mask_dir": "coco_stuff164k/annotations/val2017",
   "split_file": null,
   "image_ext": ".jpg",
-  "mask_ext": ".png",
+  "mask_ext": "_labelTrainIds.png",
   "ignore_index": 255,
   "mask_label_offset": 0,
   "label_map": null,
