@@ -1,0 +1,134 @@
+{
+  "layout": "paired-corpus",
+  "task": "alignment",
+  "experiment": "e2_v2_t3_joint",
+  "row_index": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/val_index.json",
+  "image_index_sha256": "a9762ec4611db21a88221b2b06b5644bbbe8cf834e56a8e6ebe0a925a0518f54",
+  "vision": {
+    "dinov2_b_head00": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head00.pt"
+    },
+    "dinov2_b_head01": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head01.pt"
+    },
+    "dinov2_b_head02": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head02.pt"
+    },
+    "dinov2_b_head03": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head03.pt"
+    },
+    "dinov2_b_head04": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head04.pt"
+    },
+    "dinov2_b_head05": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head05.pt"
+    },
+    "dinov2_b_head06": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head06.pt"
+    },
+    "dinov2_b_head07": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head07.pt"
+    },
+    "dinov2_b_head08": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head08.pt"
+    },
+    "dinov2_b_head09": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head09.pt"
+    },
+    "dinov2_b_head10": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head10.pt"
+    },
+    "dinov2_b_head11": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/head11.pt"
+    },
+    "dinov3_b_head00": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head00.pt"
+    },
+    "dinov3_b_head01": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head01.pt"
+    },
+    "dinov3_b_head02": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head02.pt"
+    },
+    "dinov3_b_head03": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head03.pt"
+    },
+    "dinov3_b_head04": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head04.pt"
+    },
+    "dinov3_b_head05": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head05.pt"
+    },
+    "dinov3_b_head06": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head06.pt"
+    },
+    "dinov3_b_head07": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head07.pt"
+    },
+    "dinov3_b_head08": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head08.pt"
+    },
+    "dinov3_b_head09": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head09.pt"
+    },
+    "dinov3_b_head10": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head10.pt"
+    },
+    "dinov3_b_head11": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_v2_t3/val/dinov3/head11.pt"
+    }
+  },
+  "text": {
+    "mpnet": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus/val/features/mpnet_captions.pt"
+    },
+    "clip_vitl14": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_t3/val/clip_vitl14_captions.pt"
+    },
+    "distilroberta": {
+      "path": "../../../../Talking2dino/Talk2DINO/data/ovss/attention_consensus_e2_t3/val/distilroberta_captions.pt"
+    }
+  },
+  "protocol": {
+    "num_pairs": 0,
+    "caption_reduction": "upstream normalize, mean five, normalize",
+    "text_encoders": {
+      "mpnet": "sentence-transformers/all-mpnet-base-v2",
+      "clip_vitl14": "openai/clip-vit-large-patch14",
+      "distilroberta": "sentence-transformers/all-distilroberta-v1"
+    },
+    "unpaired_split": "original fitting_data",
+    "anchors": null,
+    "visual_encoders": [
+      "dinov2_b_head00",
+      "dinov2_b_head01",
+      "dinov2_b_head02",
+      "dinov2_b_head03",
+      "dinov2_b_head04",
+      "dinov2_b_head05",
+      "dinov2_b_head06",
+      "dinov2_b_head07",
+      "dinov2_b_head08",
+      "dinov2_b_head09",
+      "dinov2_b_head10",
+      "dinov2_b_head11",
+      "dinov3_b_head00",
+      "dinov3_b_head01",
+      "dinov3_b_head02",
+      "dinov3_b_head03",
+      "dinov3_b_head04",
+      "dinov3_b_head05",
+      "dinov3_b_head06",
+      "dinov3_b_head07",
+      "dinov3_b_head08",
+      "dinov3_b_head09",
+      "dinov3_b_head10",
+      "dinov3_b_head11"
+    ]
+  },
+  "dinov3_identity": {
+    "source_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+    "checkpoint_sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c",
+    "autocast": "float16_cuda_float32_cpu"
+  }
+}
