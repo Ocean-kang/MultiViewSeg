@@ -1,0 +1,7 @@
+Local checks (Python / CPU Torch 2.10.0):
+PASS python -m compileall -q src
+PASS bash -n src/ovss/attention_consensus/e2_t3_full/run.sh
+PASS 4 unittest cases: full 82783, half overlap controls, invalid arguments, mocked loader contract.
+Repository interface audit: GitHub Ocean-kang/MultiViewSeg main.
+Not run: real feature loading, full SVD/WP, real checkpoint evaluation, CUDA or actual server integration.
+No files pushed to GitHub.
