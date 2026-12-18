@@ -1,0 +1,16 @@
+Step17 delivery verification
+
+Repository audited through GitHub connector: Ocean-kang/MultiViewSeg, main.
+Reported HEAD: e9a4a1379c59791f00cedd4cb4069482c7b2bc82.
+Read original E2-T3 run/build_manifest/encoders/evaluators, extraction and data/core/WP implementation. Step16 e2_t3_full/ was not present in the retrieved main tree. No repository writes were made.
+
+Local verification performed:
+- python -m compileall -q src: PASS
+- bash -n src/ovss/attention_consensus/e2_t3_cross_dataset/run.sh: PASS
+- 5 pure protocol unit tests: PASS
+  exact RGB across encodings, deterministic deduplication and sampling,
+  matched three-arm membership, insufficient eligible rows, caption normalization/configs.
+- 1 upstream loader contract test: SKIPPED locally (full upstream checkout not mounted).
+  Run unittest discover on the server to exercise real fitting_data layout=unpaired.
+
+Direct git access from the artifact container failed DNS resolution. GitHub connector source audit succeeded. No server data, full feature caches, GPU, or local checkout were available to run real extraction/fit/inference. Thus actual dataset audit, compatibility with local uncommitted changes, and end-to-end results remain to be verified on the server. No scores are included or invented.
