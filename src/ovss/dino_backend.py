@@ -44,11 +44,23 @@ class DINOv2Reg:
         if self.device.type == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA is unavailable")
 
-        self.model = torch.hub.load(
-            hub_repo,
-            model_name,
-            pretrained=True,
-        )
+        from pathlib import Path
+        local_repo = Path(torch.hub.get_dir()) / "facebookresearch_dinov2_main"
+
+        if hub_repo in ("facebookresearch/dinov2", "facebookresearch/dinov2:main") and (local_repo / "hubconf.py").is_file():
+            print(f"[DINOv2] Loading local repository: {local_repo}", flush=True)
+            self.model = torch.hub.load(
+                str(local_repo),
+                model_name,
+                source="local",
+                pretrained=True,
+            )
+        else:
+            self.model = torch.hub.load(
+                hub_repo,
+                model_name,
+                pretrained=True,
+            )
 
         self.model.eval().to(self.device)
         self.model_name = model_name
